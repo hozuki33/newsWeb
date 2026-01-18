@@ -1,0 +1,15 @@
+# Maven
+/target/
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+
+# Config（敏感信息）
+application.yml
+application.properties

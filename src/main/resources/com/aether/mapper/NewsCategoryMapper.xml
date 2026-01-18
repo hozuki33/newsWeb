@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aether.mapper.NewsCategoryMapper">
+
+    <!-- 新增 -->
+    <insert id="insert">
+        INSERT INTO category (name, create_time, update_time)
+        VALUES (#{name}, NOW(), NOW())
+    </insert>
+
+    <!-- 查询全部 -->
+    <select id="findAll" resultType="com.aether.pojo.NewsCategory">
+        SELECT id, name, create_time AS createTime, update_time AS updateTime
+        FROM category
+        ORDER BY id ASC
+    </select>
+
+    <!-- 根据 id 查询 -->
+    <select id="findById" resultType="com.aether.pojo.NewsCategory">
+        SELECT id, name, create_time AS createTime, update_time AS updateTime
+        FROM category
+        WHERE id = #{id}
+    </select>
+
+    <!-- 修改 -->
+    <update id="update" parameterType="com.aether.pojo.NewsCategory">
+        UPDATE category
+        SET name = #{name}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除 -->
+    <delete id="deleteById">
+        DELETE FROM category WHERE id = #{id}
+    </delete>
+
+    <!-- 判断分类下是否有新闻 -->
+    <select id="countNewsByCategoryId" resultType="int">
+        SELECT COUNT(*) FROM news WHERE category_id = #{categoryId}
+    </select>
+
+</mapper>
